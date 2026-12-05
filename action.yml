@@ -1,0 +1,17 @@
+name: Setup BuildKit
+description: Configure the shared remote BuildKit client
+
+inputs:
+  target:
+    description: BuildKit execution domain
+    required: true
+
+runs:
+  using: composite
+  steps:
+    - name: Configure BuildKit
+      shell: bash
+      env:
+        BUILDKIT_TARGET: ${{ inputs.target }}
+        ACTION_PATH: ${{ github.action_path }}
+      run: bash "$ACTION_PATH/scripts/setup.sh"
