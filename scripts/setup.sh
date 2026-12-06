@@ -48,7 +48,7 @@ install -m 644 \
   "$ACTION_PATH/certs/$domain.crt" \
   "$work/ca.crt"
 
-endpoint="tcp://192.168.88.99:$port"
+endpoint="tcp://buildkit-${domain}:$port"
 
 "$work/bin/buildctl" \
   --addr "$endpoint" \
